@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fast, reliable, and modern URL Shortener. Create short links instantly with built-in history and QR code generation.">
+    <title>TrimURL - Modern & Fast URL Shortener</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <span class="logo-text">Trim<span class="gradient-text">URL</span></span>
+            </div>
+            <nav class="header-nav">
+                <a href="/docs" target="_blank" class="nav-link"><i class="fa-solid fa-code"></i> API Docs</a>
+                <a href="/health" target="_blank" class="nav-link"><i class="fa-solid fa-heart-pulse"></i> API Status</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="badge">
+                    <span class="badge-dot"></span> Fast & Reliable Link Shortener
+                </div>
+                <h1 class="hero-title">Shorten Your Links,<br><span class="gradient-text">Expand Your Reach</span></h1>
+                <p class="hero-subtitle">Transform long, unwieldy web addresses into sleek, memorable links in seconds.</p>
+            </section>
+
+            <!-- Shortener Form Card -->
+            <section class="card shortener-card">
+                <form id="urlForm" class="url-form">
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <input 
+                            type="url" 
+                            id="longUrlInput" 
+                            placeholder="Paste long URL here (e.g. https://example.com/very-long-link)..." 
+                            required 
+                            autocomplete="off"
+                        >
+                        <button type="submit" id="shortenBtn" class="btn btn-primary">
+                            <span class="btn-text">Shorten</span>
+                            <i class="fa-solid fa-wand-magic-sparkles btn-icon"></i>
+                            <span class="spinner hidden" id="btnSpinner"></span>
+                        </button>
+                    </div>
+                </form>
+                <div id="errorMessage" class="error-message hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i> <span id="errorText">Please enter a valid URL.</span>
+                </div>
+            </section>
+
+            <!-- Result Card (Hidden by default) -->
+            <section id="resultCard" class="card result-card hidden">
+                <div class="result-header">
+                    <div class="result-status">
+                        <i class="fa-solid fa-circle-check success-icon"></i>
+                        <span>Link Shortened Successfully!</span>
+                    </div>
+                </div>
+
+                <div class="result-body">
+                    <div class="url-display-group">
+                        <div class="original-url-preview">
+                            <span class="preview-label">Original URL:</span>
+                            <span id="originalUrlDisplay" class="truncate-text">https://example.com</span>
+                        </div>
+                        
+                        <div class="short-url-box">
+                            <input type="text" id="shortUrlOutput" readonly value="">
+                            <button id="copyBtn" class="btn btn-secondary">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Copy</span>
+                            </button>
+                            <a id="openLinkBtn" href="#" target="_blank" class="btn btn-icon-only" title="Open in new tab">
+                                <i class="fa-solid fa-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- QR Code Toggle / Display -->
+                    <div class="qr-section">
+                        <button id="toggleQrBtn" class="btn-text-link">
+                            <i class="fa-solid fa-qrcode"></i> <span id="qrBtnText">Show QR Code</span>
+                        </button>
+                        <div id="qrContainer" class="qr-container hidden">
+                            <img id="qrImage" src="" alt="QR Code">
+                            <p class="qr-caption">Scan to open link on mobile</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="historySection" class="history-section hidden">
+                <div class="history-header">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Links</h2>
+                    <button id="clearHistoryBtn" class="btn-text-danger">
+                        <i class="fa-solid fa-trash-can"></i> Clear History
+                    </button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <!-- History items populated via JS -->
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Lightning Fast</h3>
+                    <p>Instant code generation and fast 307 temporary redirects.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Reliable & Persistent</h3>
+                    <p>Backed by database storage to ensure high durability for all links.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+                    <h3>QR Ready</h3>
+                    <p>Generate QR codes instantly for any shortened link for easy sharing.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <i class="fa-solid fa-check-circle toast-icon"></i>
+            <span id="toastText">Copied to clipboard!</span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 TrimURL. Built with FastAPI, SQLAlchemy & Modern Web Standards.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
